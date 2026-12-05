@@ -1,0 +1,36 @@
+本项目记录了使用 SM2268XT2 主控板（之前换主控修好的）与 YMTC（长江存储） 闪存颗粒制作一块 2TB NVMe 固态硬盘的全过程。
+
+🛠️ 硬件信息
+
+主控： 慧荣 SM2268XT2 (Silicon Motion SM2268XT2)
+闪存颗粒： 2x 长江存储 YMTC (ID:  9B C5 58 71 30 00  单颗1TB 共2颗)
+PCB 板： ENCVME-A01 VER006S（是上次搬主控修好的板子）
+转接卡： USB 转 NVMe (ASM236X & jms583)
+
+💿 软件环境
+
+工具： SM2268XT2 MPTool (版本: Y0814A FWTest)
+系统： Windows 11 IoT LTSC
+
+📝 开卡流程
+
+短接引脚进入工程模式 (USB Bridge: 0.2.0.9.0)。
+MPTool 识别： 检测到容量 1953514 MB（约 2TB）。
+Flash ID 读取： 4 个通道均正常识别到 YMTC 颗粒。
+
+开卡步骤：
+
+Force ROM （强制加载 ROM）
+DoPretest （预测试，Total FBblock Bad: 7）
+Reset Device （重置设备）
+结果： Pass! 开卡成功！固件版本： Antares luna X37 2TiB 。
+
+✅ 验证结果
+
+系统识别： Windows 磁盘管理识别到  ITHOOASM236XNVME （1907.7 GB）。
+DiskGenius： GPT 分区表，NTFS 格式，容量 1907.7GB。
+
+⚠️ 注意事项
+
+自制固态硬盘无质保，风险自担 (Use at your own risk)。
+请务必做好重要数据的备份。
